@@ -38,7 +38,8 @@ The following directories contains policy files that will need to be created to
 match the desired policy for your host.
 
 `/etc/bearwall2/interfaces.d/*.if`
-:   The **interfaces.d** directory contains a file for each interface you want
+
+    The **interfaces.d** directory contains a file for each interface you want
     configured.
 
     Typically you would create a symlink (for example, named *eth0.if*) that
@@ -52,15 +53,18 @@ The following directories do not need to be modified unless you
 want to change the default behaviour of the firewall.
 
 `/etc/bearwall2/classes.d/*`
-:   The **classes.d** directory contains templates for different types of interfaces.
+
+    The **classes.d** directory contains templates for different types of interfaces.
 
     Example templates include *external*, *internal*, *loopback* and *vpn*.
 
 `/usr/share/bearwall2/ruleset.d/*.rule`
-:   Default rulesets shipped with bearwall2 are stored in this directory.
+
+    Default rulesets shipped with bearwall2 are stored in this directory.
 
 `/etc/bearwall2/ruleset.d/*.rule`
-:   Users can write their own rulesets and add them into this directory.
+
+    Users can write their own rulesets and add them into this directory.
 
     See the **RULESETS** section for more details on the default rulesets.
 
@@ -77,7 +81,8 @@ what order you specify the rules in.
 This syntax of the interface rule file is as follows:
 
 **policy** *chain* *match* *action*
-:   Where *chain* is one of **in**, **out**, **inout**, **forward-in**,
+
+    Where *chain* is one of **in**, **out**, **inout**, **forward-in**,
     **forward-out**, **prerouting**, or **postrouting**.
 
     When writing a **RULESET**, *chain* may be omitted so that the policy could
@@ -91,7 +96,8 @@ This syntax of the interface rule file is as follows:
     **drop**, **reject**, etc.
 
 **policy\_log** *chain* *match* *action*
-:   This is a different variant of **policy** that causes packets that match the
+
+    This is a different variant of **policy** that causes packets that match the
     policy to be logged as well as having the *action* applied.
 
     For more information see the **LOGGING** section.
@@ -99,7 +105,8 @@ This syntax of the interface rule file is as follows:
     Note: *chain*, *match* and *action* are the same as for **policy**.
 
 **if\_feature** *feature* *value*
-:   Where *feature* is one of the settings supported by your kernel (look in
+
+    Where *feature* is one of the settings supported by your kernel (look in
     /proc/sys/net/ipv4/conf/all/ and /proc/sys/net/ipv6/conf/all/)
 
     Where *value* is the appropriate integer for that feature.
@@ -130,20 +137,25 @@ bearwall2 ships a few default rulesets that we find useful that you can use
 as part of your firewall configuration:
 
 icmp-safe.rule
-:   Accept safe types of ICMP/ICMPv6 messages.
+
+    Accept safe types of ICMP/ICMPv6 messages.
 
 martians.rule
-:   Reject packets with a source or destination address in private RFC1918 space.
+
+    Reject packets with a source or destination address in private RFC1918 space.
 
 reject-ms.rule
-:   Reject ports used by Microsoft protocols that have been affected by worms
+
+    Reject ports used by Microsoft protocols that have been affected by worms
     or other vulnerabilities in the past.
 
 ssh-limit.rule
-:   Limit ssh connection attempts to 10 per second per host.
+
+    Limit ssh connection attempts to 10 per second per host.
 
 stateful.rule
-:   Use conntrack state to allow connections to pass.
+
+    Use conntrack state to allow connections to pass.
 
 If you want to provide your own rulesets, put them in **/etc/bearwall2/ruleset.d**
 and reference them like you would a normal ruleset.
