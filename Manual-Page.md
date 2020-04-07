@@ -183,7 +183,7 @@ $ bearwall2
 
 For more examples, see the sample files in the **/etc/bearwall2/classes.d** directory.
 
-## Writing rules for dual-stack hosts
+### Writing rules for dual-stack hosts
 
 In nftables, both IPv4 and IPv6 packets will traverse the same set of rules.
 
