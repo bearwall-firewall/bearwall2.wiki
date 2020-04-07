@@ -1,14 +1,14 @@
-% bearwall2(8)
+# bearwall2(8)
 
-# NAME
+## NAME
 
 bearwall2 - firewall builder for configuring a dual-stack nftables firewall
 
-# SYNOPSIS
+## SYNOPSIS
 
 bearwall2 *OPTION*
 
-# OPTIONS
+## OPTIONS
 
 -h, \--help
 :   Display help
@@ -22,7 +22,7 @@ bearwall2 *OPTION*
 -d, \--dry-run
 :   Generate firewall rules, but don't install them
 
-# DESCRIPTION
+## DESCRIPTION
 
 bearwall2 is a firewall builder that allows you to easily manage complex
 security policy on a linux host by separating your policies into reusable
@@ -32,7 +32,7 @@ bearwall2 reads in your firewall policy, defined in Bash, and generates the
 appropriate `nftables(8)` chains and rules to implement consistent policy for a
 dual-stacked host.
 
-# FILES
+## FILES
 
 The following directories contains policy files that will need to be created to
 match the desired policy for your host.
@@ -64,7 +64,7 @@ want to change the default behaviour of the firewall.
 
     See the **RULESETS** section for more details on the default rulesets.
 
-# INTERFACE RULES
+## INTERFACE RULES
 
 An interface rule file allows you to apply policy to an individual network
 interface. Interface rule files are placed in **/etc/bearwall2/interface.d/**.
@@ -104,7 +104,7 @@ This syntax of the interface rule file is as follows:
 
     Where *value* is the appropriate integer for that feature.
 
-# HOST RULES
+## HOST RULES
 
 In the same way we can apply policies to individual interfaces, we can also
 apply common policy to multiple interfaces on the machine.
@@ -124,7 +124,7 @@ We can do this by adding a special policy to our *interface*.if files:
 policy inout host
 ```
 
-# RULESETS
+## RULESETS
 
 bearwall2 ships a few default rulesets that we find useful that you can use
 as part of your firewall configuration:
@@ -149,9 +149,9 @@ If you want to provide your own rulesets, put them in **/etc/bearwall2/ruleset.d
 and reference them like you would a normal ruleset.
 Check any of the above default rulesets for an example of how to write one.
 
-# EXAMPLES
+## EXAMPLES
 
-## Getting started with bearwall2
+### Getting started with bearwall2
 
 After installing bearwall2, getting your first firewall policies applied
 is quite straight-forward.
@@ -206,7 +206,7 @@ policy in ip6 version 6 udp dport 60 accept
 policy in udp dport 100 accept
 ```
 
-## More Advanced Example
+### More Advanced Example
 
 This creates an empty ruleset with no rules in it, and then we can use
 nftables as normal to add/delete rules to the chain.
@@ -231,7 +231,7 @@ Then to add an ip address that we do not want to have ssh access:
 $ sudo nft add rule inet bearwall ssh_syn ip saddr 192.168.0.1/32 drop
 ```
 
-# LOGGING
+## LOGGING
 
 
 bearwall2 will log packets matched by any rule created by using the
@@ -260,11 +260,11 @@ Then we need to tell bearwall2 where to log by editing
 By default ulog2 will log to **/var/log/ulog/syslogemu.log**. You can configure
 the destination ulogd2 logs to by editing **/etc/ulogd.conf**.
 
-# SEE ALSO
+## SEE ALSO
 
 `nftables(8)`
 
-# NOTES
+## NOTES
 
 Bearwall was originally written by Perry Lorier and licensed under the
 GPL (v2 or higher).
