@@ -1,5 +1,12 @@
 ### Debian/Ubuntu
 
+```
+sudo apt-get install apt-transport-https curl lsb-release
+echo "deb https://dl.bintray.com/bearwall/bearwall2 $(lsb_release -sc) main" | sudo tee -a /etc/apt/sources.list.d/bearwall2.list
+curl --silent "https://bintray.com/user/downloadSubjectPublicKey?username=bearwall" | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install bearwall2
+```
 
 ### From source
 
