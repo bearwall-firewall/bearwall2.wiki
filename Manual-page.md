@@ -11,26 +11,33 @@ bearwall2 *OPTION*
 ## OPTIONS
 
 -h, \--help, help
-:   Display help
+
+    Display help
 
 -v, \--version, version
-:   Display current version
+
+    Display current version
 
 -f, \--flush, flush
-:   Remove current firewall rules
+
+    Remove current firewall rules
 
 -d, \--dry-run, dry-run
-:   Generate firewall rules, but don't install them
+
+    Generate firewall rules, but don't install them
 
 -t, \--try, try [time]
-:   Temporarily apply firewall rules, if not committed, automatically rollback
+
+    Temporarily apply firewall rules, if not committed, automatically rollback
     after *time* seconds (or the value of the config option *rollback_delay*)
 
 -c, \--commit, commit
-:   Apply firewall rules from try command permanently
+
+    Apply firewall rules from try command permanently
 
 -r, \--rollback, rollback
-:   Rollback firewall rules applied by try command immediately
+
+    Rollback firewall rules applied by try command immediately
 
 # DESCRIPTION
 
