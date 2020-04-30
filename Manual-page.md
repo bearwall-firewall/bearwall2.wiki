@@ -10,21 +10,31 @@ bearwall2 *OPTION*
 
 ## OPTIONS
 
--h, \--help
+-h, \--help, help
 :   Display help
 
--v, \--version
+-v, \--version, version
 :   Display current version
 
--f, \--flush
+-f, \--flush, flush
 :   Remove current firewall rules
 
--d, \--dry-run
+-d, \--dry-run, dry-run
 :   Generate firewall rules, but don't install them
 
-## DESCRIPTION
+-t, \--try, try [time]
+:   Temporarily apply firewall rules, if not committed, automatically rollback
+    after *time* seconds (or the value of the config option *rollback_delay*)
 
-bearwall2 is a firewall builder that allows you to easily manage complex
+-c, \--commit, commit
+:   Apply firewall rules from try command permanently
+
+-r, \--rollback, rollback
+:   Rollback firewall rules applied by try command immediately
+
+# DESCRIPTION
+
+@PKGNAME@ is a firewall builder that allows you to easily manage complex
 security policy on a linux host by separating your policies into reusable
 classes and rulesets.
 
@@ -187,15 +197,25 @@ Note: If you are remotely logged into the machine you are running these commands
 on, make sure you have edited the *external* class and have a policy that allows
 that traffic.
 
-To apply the new policies, simply run the bearwall2 command:
+To apply the new policies, we can run @PKGNAME@ with the `try` command:
 
 ```
-$ bearwall2
+$ sudo bearwall2 try
+```
+
+This will temporarily apply the new policies, rolling back to the old firewall
+state after 30 seconds in case we accidentally block our access to the machine.
+
+If we are happy with the new policies we can cancel the rollback by running
+commit:
+
+```
+$ sudo bearwall2 commit
 ```
 
 For more examples, see the sample files in the **/etc/bearwall2/classes.d** directory.
 
-### Writing rules for dual-stack hosts
+## Writing rules for dual-stack hosts
 
 In nftables, both IPv4 and IPv6 packets will traverse the same set of rules.
 
